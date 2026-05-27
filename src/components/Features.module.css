@@ -1,0 +1,225 @@
+/* ============================================================
+   Features section — verbatim from source/styles_css.css
+   12-col grid via .grid-x / .cell, numbered accordion with "/" after,
+   locked first item, +/− toggle, placeholder illustration column.
+   ============================================================ */
+
+/* Foundation 12-col flex grid */
+.gridX {
+  display: flex;
+  flex-flow: row wrap;
+}
+
+.gridMarginX {
+  margin-left: -.625rem;
+  margin-right: -.625rem;
+}
+
+.cell {
+  flex: 0 0 auto;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+}
+
+.gridMarginX > .cell {
+  width: calc(100% - 1.25rem);
+  margin-left: .625rem;
+  margin-right: .625rem;
+}
+
+@media print, screen and (min-width: 1024px) {
+  .gridMarginX {
+    margin-left: -.9375rem;
+    margin-right: -.9375rem;
+  }
+  .gridMarginX > .cell {
+    width: calc(100% - 1.875rem);
+    margin-left: .9375rem;
+    margin-right: .9375rem;
+  }
+  .gridMarginX > .medium7 {
+    width: calc(58.33333% - 1.875rem);
+  }
+  .gridMarginX > .medium5 {
+    width: calc(41.66667% - 1.875rem);
+  }
+}
+
+/* Title block — no-content variant (no left bracket) */
+.titleBlock { color: var(--color-text-primary); }
+
+/* Accordion */
+.accordion { width: 100%; }
+
+.accordionItem {
+  border-bottom: 1px solid var(--color-background-gray);
+  column-gap: clamp(20px, 5vw, 45px);
+  display: flex;
+  flex-direction: row;
+  padding: 35px 0;
+}
+
+.accordionItem:first-child {
+  border-top: 1px solid var(--color-background-gray);
+}
+
+.accordionItemNumberColumn { flex-shrink: 0; }
+
+.accordionItemNumberColumn span {
+  font-family: var(--font-mono);
+  font-weight: var(--font-weight-regular);
+}
+
+/* "/" after each number, ultraviolet — implemented as ::after, not literal */
+.accordionItemNumberColumn span::after {
+  color: var(--color-ultraviolet);
+  content: "/";
+}
+
+.accordionItemContentColumn {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.accordionItemHeader {
+  margin: 0;
+}
+
+.accordionItemHeaderButton {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  display: flex;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  align-items: flex-start;
+  justify-content: space-between;
+  color: inherit;
+  font: inherit;
+}
+
+.accordionItemHeaderButton[data-locked="true"] {
+  cursor: default;
+}
+
+.accordionItemTitle {
+  all: unset;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(1.5rem, 3vw, var(--text-2xl));
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text-primary);
+  display: block;
+}
+
+.accordionToggle {
+  all: unset;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--color-text-primary);
+  transition: transform var(--transition-snappy);
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  flex-shrink: 0;
+  margin-left: 1rem;
+}
+
+/* Accordion open/close — relies on html { interpolate-size: allow-keywords; }
+   already declared in index.css, so max-height transitions between 0 and auto.
+   TODO: confirm duration/easing against live site — CSS has placeholder values. */
+.accordionItemContent {
+  max-height: 0;
+  overflow: hidden;
+  padding-top: 0;
+  visibility: hidden;
+  /* TODO (from CSS comments): inspect live site for exact duration/easing */
+  transition:
+    max-height var(--transition-smooth),
+    visibility var(--transition-smooth),
+    padding-top var(--transition-smooth);
+}
+
+.accordionItemContentOpen {
+  max-height: auto;
+  padding-top: 20px;
+  visibility: visible;
+}
+
+.accordionItemContent p { line-height: 1.6; margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .accordionItemContent { transition: none; }
+}
+
+.accordionItemRich p { margin-bottom: var(--space-xs); }
+.accordionItemRich p:last-child { margin-bottom: 0; }
+
+/* Illustration column — verbatim from source/AccordionLevelAnimationIsland.css */
+.animationContainer {
+  position: relative;
+  margin-top: 20px;
+  aspect-ratio: auto 691 / 883;
+  width: auto;
+  max-width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .animationContainer {
+    aspect-ratio: auto 883 / 1128;
+    padding-left: 40px;
+    margin-top: -40px;
+  }
+}
+
+.animationInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  line-height: 0;
+}
+
+.animationImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animationImage:first-child {
+  position: relative;
+}
+
+.animationImageActive {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animationImage { transition: none; }
+}
+
+/* Active item number highlight — from AccordionLevelAnimationIsland.css */
+.accordionActiveItemNumber {
+  color: #fff;
+}
+
+.accordionActiveItemNumber.active {
+  color: var(--color-ultraviolet);
+}

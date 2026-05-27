@@ -1,0 +1,158 @@
+/* ============================================================
+   Hero cards — verbatim from source/HomeHeroCardsIsland.css
+   ============================================================ */
+
+.heroCards {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  row-gap: 30px;
+  margin-top: 95px;
+  overflow: hidden;
+}
+
+@media screen and (min-width: 768px) {
+  .heroCards {
+    flex-direction: row;
+    align-items: flex-start;
+    height: var(--cards-expanded-height, 260px);
+    overflow: visible;
+  }
+}
+
+@keyframes cardReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.heroCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex-basis: 100%;
+  row-gap: 30px;
+  padding: 30px 30px 5px;
+  text-align: left;
+  align-items: flex-start;
+  justify-content: flex-start;
+  /* TODO: --transition-long not in design tokens; using --transition-smooth */
+  transition: all var(--transition-smooth);
+  animation: cardReveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--card-index, 0) * 0.11s + 0.4s);
+}
+
+.heroCard::after {
+  content: "";
+  height: 30px;
+  width: 100%;
+  position: absolute;
+  bottom: -20px;
+}
+
+@media screen and (min-width: 768px) {
+  .heroCard {
+    flex-basis: 33%;
+    height: 140px;
+    overflow: clip;
+    border-left: 1px solid var(--color-neutral-600);
+    border-top: none;
+    padding: 0 30px 10px;
+    transition:
+      border-color var(--transition-smooth),
+      height var(--transition-smooth);
+  }
+
+  .heroCard.isOpen {
+    height: auto;
+    overflow: visible;
+    border-color: var(--color-shell);
+    cursor: default;
+  }
+
+  .heroCard .button,
+  .heroCard .cardCopy {
+    opacity: 0;
+    transition: opacity var(--transition-smooth);
+  }
+
+  .heroCard.isOpen .button,
+  .heroCard.isOpen .cardCopy {
+    opacity: 1;
+  }
+}
+
+.cardNumber {
+  color: var(--color-neutral-400);
+  transition: color var(--transition-smooth);
+  font-family: var(--font-mono);
+}
+
+.cardNumber::after {
+  content: "/";
+  color: var(--color-neutral-400);
+  transition: color var(--transition-smooth);
+}
+
+@media screen and (min-width: 768px) {
+  .heroCard.isOpen .cardNumber,
+  .heroCard.isOpen .cardNumber::after {
+    color: var(--color-shell);
+  }
+}
+
+.heroCard .content {
+  display: flex;
+  flex-direction: column;
+  row-gap: 20px;
+}
+
+/* h6 title inside hero cards */
+.cardTitle {
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.cardCopy {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: var(--leading-relaxed);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+/* Tertiary button — text link with underline */
+.button {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-button-tertiary-text);
+  background: transparent;
+  padding: 0;
+  border-bottom: 1px solid var(--color-button-tertiary-text);
+  padding-bottom: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroCard {
+    animation: none;
+    transition: none;
+  }
+  .heroCard .button,
+  .heroCard .cardCopy {
+    transition: none;
+  }
+}

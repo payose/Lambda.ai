@@ -1,0 +1,57 @@
+/* ============================================================
+   FontSwap — mirrors lambda.ai font-swap-island.
+
+   Layout: visible letter flows inline on the natural text baseline.
+   The ghost is position:absolute so it never affects layout — it
+   matches the original DOM and stays out of the way of baseline
+   alignment.
+
+   Phase styling is driven by:
+     - data-font on .letter ("sans" | "pixel") → pixel sizing/color/shadow
+     - data-highlight on .island ("none" | "highlight") → white box +
+       cutout-letter treatment (mix-blend-mode: screen)
+   ============================================================ */
+
+.island {
+  display: inline-block;
+  position: relative;
+  vertical-align: baseline;
+  line-height: inherit;
+}
+
+.ghost {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+  font-family: var(--font-pixel);
+  font-size: 0.85em;
+}
+
+.letter {
+  display: inline-block;
+  font-family: var(--font-sans);
+  color: inherit;
+  /* Tight line-height keeps the inline-block from expanding the parent
+     line-box during the highlight phase, and also makes the white
+     background hug the glyph instead of filling the full leading. */
+  line-height: 1;
+  vertical-align: baseline;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.letter[data-font="pixel"] {
+  font-size: 0.85em;
+  color: var(--color-text-primary);
+  text-shadow: var(--text-shadow-rgb);
+}
+
+/* Highlight phase: white box, with the letter rendered as a cutout
+   that lets the page colour show through (mix-blend-mode: screen with
+   letter coloured to the dark page background). */
+.island[data-highlight="highlight"] .letter {
+  background-color: var(--color-background-light);
+  color: var(--color-text-primary-dark);
+  mix-blend-mode: screen;
+}

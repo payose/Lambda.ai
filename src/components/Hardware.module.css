@@ -1,0 +1,234 @@
+/* ============================================================
+   Hardware section — verbatim from source/styles_css.css
+   Pure black background, horizontal accordion of 4 product cards.
+   Active card: flex-basis 46%, image mix-blend-mode normal, indicator purple.
+   Inactive: shared flex, image mix-blend-mode luminosity, indicator shell.
+   ============================================================ */
+
+.hardwareSection {
+  background-color: var(--color-terminal-deep);
+}
+
+.hardwareInner {
+  max-width: 1398px;
+  margin: 0 auto;
+  padding: 100px 15px;
+  padding-top: clamp(100px, 12vw, 160px);
+  padding-bottom: clamp(100px, 12vw, 160px);
+}
+
+/* Title block */
+.hardwareTitleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .hardwareTitleBlock {
+    flex-direction: row;
+    align-items: center;
+    gap: 0;
+  }
+  .hardwareTitleLeft  { width: 58.333%; }
+  .hardwareTitleRight { width: 41.667%; }
+}
+
+.hardwareHeading {
+  font-family: var(--font-sans);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--color-shell);
+  margin: 0;
+}
+
+.hardwareSubtitle {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 150%;
+  color: var(--color-shell);
+  margin: 0;
+  padding-top: 0;
+}
+
+@media (min-width: 768px) {
+  .hardwareSubtitle { padding-top: 40px; }
+}
+
+/* Horizontal accordion container */
+.hardwareAccordionItems {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 8px;
+  margin-top: 80px;
+  height: 610px;
+}
+
+/* Each card */
+.hardwareAccordionItem {
+  all: unset;
+  box-sizing: border-box;
+  display: block;
+  position: relative;
+  height: 610px;
+  background-color: var(--color-terminal-deep);
+  border: 1px solid var(--color-terminal-muted);
+  cursor: pointer;
+  text-align: left;
+  overflow: visible;
+  flex: 1 1 240px;
+  transition: flex-basis 0.4s cubic-bezier(0.6, 0, 0.4, 1);
+}
+
+.hardwareAccordionItem.hardwareActive {
+  flex-basis: 46%;
+}
+
+/* Product image — full-card absolute, luminosity blend when inactive */
+.hardwareAccordionImage {
+  display: flex;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  align-items: flex-start;
+  justify-content: center;
+  mix-blend-mode: luminosity;
+}
+
+.hardwareAccordionImage.hardwareActiveImage {
+  mix-blend-mode: normal;
+}
+
+.hardwareAccordionImg {
+  display: block;
+  width: 410px;
+  height: 410px;
+  max-width: 610px;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+/* Inner wrapper — pushes text to bottom */
+.hardwareAccordionItemInner {
+  display: flex;
+  position: static;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+/* Text content block */
+.hardwareAccordionTextContent {
+  position: relative;
+  width: 100%;
+  padding: 40px;
+  opacity: 0.9;
+  background: var(--color-terminal-deep);
+  box-sizing: border-box;
+  height: 132px;
+  transition: height 0.4s cubic-bezier(0.6, 0, 0.4, 1) 0.3s;
+}
+
+.hardwareAccordionTextContent.hardwareActiveTextContent {
+  height: 300px;
+}
+
+.hardwareAccordionItemTitle {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 31.2px;
+  letter-spacing: -0.24px;
+  color: var(--color-shell);
+  margin: 0 0 -10px 0;
+  padding: 0;
+}
+
+.hardwareAccordionItemRichText {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: var(--color-neutral-400);
+  margin-top: 20px;
+  opacity: 0;
+  visibility: hidden;
+  position: absolute;
+  height: 170px;
+  top: 85px;
+  left: 0;
+  padding: 0 40px;
+  transform: translateY(-20px);
+  transition:
+    opacity 0.4s cubic-bezier(0.6, 0, 0.4, 1) 0.5s,
+    transform 0.4s cubic-bezier(0.6, 0, 0.4, 1) 0.5s;
+}
+
+.hardwareAccordionItemRichText.hardwareActiveRichText {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  margin-top: 20px;
+}
+
+/* Bottom indicator bar — shell by default, purple on active OR hover */
+.hardwareAccordionItemIndicator {
+  display: block;
+  width: calc(100% + 2px);
+  height: 10px;
+  margin-left: -1px;
+  margin-top: 8px;
+  background-color: var(--color-shell);
+  transition: background-color 0.4s cubic-bezier(0.6, 0, 0.4, 1);
+}
+
+.hardwareAccordionItemIndicator.hardwareActiveIndicator {
+  background-color: var(--color-purple);
+}
+
+.hardwareAccordionItem:hover .hardwareAccordionItemIndicator {
+  background-color: var(--color-purple);
+}
+
+/* Mobile — cards stack, full-width, indicator hidden, description always visible */
+@media (max-width: 767px) {
+  .hardwareAccordionItems {
+    flex-direction: column;
+    height: auto;
+  }
+  .hardwareAccordionItem {
+    height: auto;
+    min-height: 300px;
+    flex: none !important;
+  }
+  .hardwareAccordionImage {
+    position: relative;
+    height: 300px;
+  }
+  .hardwareAccordionTextContent {
+    height: auto !important;
+  }
+  .hardwareAccordionItemRichText {
+    position: relative;
+    top: auto;
+    left: auto;
+    padding: 0;
+    height: auto;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .hardwareAccordionItemIndicator {
+    display: none;
+  }
+}

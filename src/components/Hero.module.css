@@ -1,0 +1,184 @@
+/* ============================================================
+   Hero — verbatim from source/index.css
+   (._homeHeroWithCards_oc92w_1, ._wrapper_oc92w_19, ._eyebrow_oc92w_72,
+    ._heroTitle_oc92w_137, ._reducedMotionTitle_oc92w_130,
+    ._titleContainer_oc92w_97, ._buttonGroup_oc92w_102,
+    ._subHead_oc92w_120, ._breakline_oc92w_162)
+   The live build uses background-color: #d40f0f (a debug colour);
+   we use --color-background so the section blends with the rest.
+   ============================================================ */
+
+.homeHero {
+  background-color: var(--color-background);
+  position: relative;
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  min-height: calc(100vh - 100px);
+  min-height: calc(100dvh - 100px);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding-top: 12vh;
+}
+
+@media (min-width: 1600px) {
+  .homeHero { padding-top: 12vh; }
+}
+
+.wrapper {
+  flex: 1 1 auto;
+}
+
+.eyebrow {
+  display: inline-block;
+  position: relative;
+  color: var(--color-shell);
+  text-align: center;
+  text-overflow: ellipsis;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: var(--leading-snug);
+  margin: 0 0 15px;
+  max-width: 98%;
+  text-wrap-style: pretty;
+}
+
+@media (min-width: 768px) {
+  .eyebrow {
+    font-size: clamp(1.25rem, 2.5vw, var(--text-xl));
+    max-width: 80%;
+  }
+}
+
+@media (min-width: 1600px) {
+  .eyebrow { margin-bottom: 20px; }
+}
+
+.heroTitle {
+  display: block;
+  width: 100%;
+  max-width: 1350px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.reducedMotionTitle {
+  display: none;
+  width: 100%;
+  max-width: 1350px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.titleContainer {
+  position: relative;
+  z-index: 1;
+}
+
+.buttonGroup {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  gap: var(--space-2xs);
+  align-items: flex-start;
+  justify-content: center !important;
+  margin-top: 35px;
+}
+
+@media (min-width: 1600px) {
+  .buttonGroup { margin-top: 40px; }
+}
+
+/* When there's no sub-head, margin-top steps up */
+.titleContainer:not(:has(.subHead)) .buttonGroup {
+  margin-top: 40px;
+}
+
+@media (min-width: 1600px) {
+  .titleContainer:not(:has(.subHead)) .buttonGroup {
+    margin-top: 50px;
+  }
+}
+
+.subHead {
+  color: var(--color-neutral-100);
+  font-size: var(--text-lg);
+  margin-top: 35px;
+  width: 100%;
+  max-width: 666px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (min-width: 1600px) {
+  .subHead { margin-top: 40px; }
+}
+
+/* Mobile-only line break — hidden above 480px */
+.breakline {
+  display: inline;
+}
+
+@media screen and (min-width: 480px) {
+  .breakline { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reducedMotionTitle { display: block; }
+  .heroTitle { display: none; }
+}
+
+/* ============================================================
+   Button — primary chromatic-shadow + secondary ultraviolet
+   ============================================================ */
+
+.button {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  display: inline-flex;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-relaxed);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  text-decoration: none;
+  justify-content: center;
+  text-align: center;
+  align-items: center;
+  gap: 10px;
+  padding: 17px 36px;
+  border-radius: 0 !important;
+  background: var(--color-button-primary-background);
+  color: var(--color-button-primary-text);
+  box-shadow: var(--box-shadow-rgb);
+  transition: box-shadow var(--transition-snappy),
+              color var(--transition-snappy),
+              background var(--transition-snappy);
+}
+
+.button:hover {
+  color: var(--color-button-primary-text);
+  box-shadow: 0 0 0 0 transparent;
+}
+
+.buttonSecondary {
+  background: var(--color-button-secondary-background);
+  color: var(--color-button-secondary-text);
+  box-shadow: none;
+}
+
+.buttonSecondary:hover {
+  color: var(--color-button-secondary-text);
+  background: var(--color-button-secondary-background-hover);
+  box-shadow: none;
+}
